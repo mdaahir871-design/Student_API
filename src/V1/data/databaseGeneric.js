@@ -1,9 +1,10 @@
 let objects = [
-    { id: 1, name: 'Henrik', age: 17 },
-    { id: 2, name: 'Thor', age: 17 },
-    { id: 3, name: 'Tobias', age: 26 },
-    { id: 4, name: 'Elinor', age: 17 },
+    { id: 4, name: 'Elinor', age: 17,}, 
     { id: 5, name: 'Simon', age: 18 },
+    { id: 6, name: 'Lars', age: 19 ,},
+    { id: 8, name: 'Kari', age: 21 , },
+    { id: 9, name: 'Ingrid', age: 22 ,},
+    { id: 10, name: 'Mikkel', age: 20 ,},
 ];
 
 // Get all objects

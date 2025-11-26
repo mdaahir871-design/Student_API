@@ -1,4 +1,5 @@
-const {getAllObjects, getObjectById, addObject, updateObjectById, deleteObjectById} = require('../dataV2/MovieData');
+    
+const {getAllObjects, getObjectById, getObjectDetailsById, getObjectFunFactById , addObject, updateObjectById, deleteObjectById} = require('../dataV2/MovieData');
 
 
 
@@ -21,6 +22,34 @@ const getSingleMovie = async (req, res) => {
 
         const movie = await getObjectById(req.params.id);
         res.status(200).json({ success: true, data: movie });
+    } catch (error) {
+        res.status(500).json({ success: false, error: "Something went wrong" });
+    }
+};
+
+// GET movie details by id
+const getMovieDetails = async (req, res) => {
+    try {
+        const movieDetails = await getObjectDetailsById(req.params.id);
+        if (movieDetails) {
+            res.status(200).json({ success: true, data: movieDetails });
+        } else {
+            res.status(404).json({ success: false, error: "Movie not found" });
+        }
+    } catch (error) {
+        res.status(500).json({ success: false, error: "Something went wrong" });
+    }
+};
+
+// GET movie fun fact by id
+const getMovieFunFact = async (req, res) => {
+    try {
+        const movieFunFact = await getObjectFunFactById(req.params.id);
+        if (movieFunFact) {
+            res.status(200).json({ success: true, data: movieFunFact });
+        } else {
+            res.status(404).json({ success: false, error: "Movie not found" });
+        }
     } catch (error) {
         res.status(500).json({ success: false, error: "Something went wrong" });
     }
@@ -73,6 +102,8 @@ const deleteMovie = async (req, res) => {
 module.exports = {
     getAllMovies,
     getSingleMovie,
+    getMovieDetails,
+    getMovieFunFact,
     createMovie,
     updateMovie,
     deleteMovie
